@@ -1,0 +1,335 @@
+﻿@{
+    ViewData["Title"] = "Portal de Evidencias";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal de Evidencias - Sistema Integral</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <!-- VISTA DE ACCESO -->
+    <section id="vistaLogin" class="vista activa">
+        <div class="login-contenedor">
+            <div class="login-tarjeta">
+                <div class="login-cabecera">
+                    <div class="icono-birrete">🎓</div>
+                    <h1>Portal de<br />Evidencias</h1>
+                    <p>Control de Acceso Institucional</p>
+                </div>
+
+                <div class="login-cuerpo">
+                    <div class="tabs-acceso">
+                        <button id="tabLogin" type="button" class="tab-btn activa">Iniciar Sesión</button>
+                        <button id="tabRegistro" type="button" class="tab-btn">Registrarse</button>
+                    </div>
+
+                    <!-- FORMULARIO LOGIN -->
+                    <form id="formLogin">
+                        <div class="campo-grupo">
+                            <label for="correoLogin">Correo Institucional o Matrícula</label>
+                            <input id="correoLogin" type="text" value="alumnos@ut.edu.mx" required />
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="passwordLogin">Contraseña</label>
+                            <input id="passwordLogin" type="password" value="123456789" required />
+                        </div>
+
+                        <a id="enlaceOlvido" class="enlace-olvido">¿Olvidaste tu contraseña?</a>
+                        <button type="submit" class="btn-ingresar">INGRESAR AL PORTAL</button>
+                    </form>
+
+                    <!-- FORMULARIO REGISTRO -->
+                    <form id="formRegistro" style="display: none;">
+                        <div class="campo-grupo">
+                            <label for="regNombre">Nombre Completo</label>
+                            <input id="regNombre" type="text" placeholder="Ej. Abel Alexander Yanez" required />
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="regMatricula">Matrícula</label>
+                            <input id="regMatricula" type="text" placeholder="Ej. 202610482" required />
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="regCorreo">Correo Institucional</label>
+                            <input id="regCorreo" type="email" placeholder="alumno@ut.edu.mx" required />
+                        </div>
+                        <div class="campo-grupo">
+                            <label for="regPass">Crear Contraseña</label>
+                            <input id="regPass" type="password" placeholder="Mínimo 6 caracteres" required />
+                        </div>
+                        <button type="submit" class="btn-ingresar">CREAR CUENTA E INGRESAR</button>
+                    </form>
+
+                    <div id="mensajeAcceso" class="mensaje-estado"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISTA PRINCIPAL DEL PORTAL -->
+    <section id="vistaPortal" class="vista">
+        <div class="portal-layout">
+            <header class="top-bar">
+                <div>
+                    <h2 id="tituloSeccion">Perfil del Alumno</h2>
+                    <span>Portal de Evidencias</span>
+                </div>
+                <div class="top-acciones">
+                    <button id="btnResumen" type="button" class="btn-top btn-resumen">📄 Resumen</button>
+                    <button id="btnSalir" type="button" class="btn-top btn-salir">Salir</button>
+                </div>
+            </header>
+
+            <div class="metricas-grid">
+                <div class="metrica-card">
+                    <div id="contadorProyectos" class="metrica-valor">3</div>
+                    <div class="metrica-label">Proyectos</div>
+                </div>
+                <div class="metrica-card">
+                    <div id="contadorHoras" class="metrica-valor">75h</div>
+                    <div class="metrica-label">Extra</div>
+                </div>
+                <div class="metrica-card">
+                    <div id="contadorEvidencias" class="metrica-valor">4</div>
+                    <div class="metrica-label">Evidencias</div>
+                </div>
+            </div>
+
+            <main class="seccion-contenido">
+                <!-- 1. PERFIL DEL ALUMNO -->
+                <div class="subseccion-portal" data-seccion="perfil">
+                    <div class="tarjeta-panel">
+                        <div class="avatar-bloque">
+                            <div id="avatarVista" class="avatar-circulo">👤</div>
+                            <input id="inputFoto" type="file" accept="image/*" style="display: none;" />
+                            <button id="btnCambiarFoto" type="button" class="btn-cambiar-foto">Cambiar Foto de Perfil</button>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="nombreCompleto">Nombre Completo</label>
+                            <input id="nombreCompleto" type="text" />
+                        </div>
+
+                        <div class="fila-campos">
+                            <div class="campo-grupo">
+                                <label for="matricula">Matrícula</label>
+                                <input id="matricula" type="text" />
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="telefono">Teléfono</label>
+                                <input id="telefono" type="text" />
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="correoPerfil">Correo Electrónico</label>
+                            <input id="correoPerfil" type="email" />
+                        </div>
+
+                        <div class="fila-campos">
+                            <div class="campo-grupo">
+                                <label for="ine">INE (Clave de Elector)</label>
+                                <input id="ine" type="text" />
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="curp">CURP</label>
+                                <input id="curp" type="text" />
+                            </div>
+                        </div>
+
+                        <div class="campo-grupo">
+                            <label for="fechaNacimiento">Fecha de Nacimiento (A.N.)</label>
+                            <input id="fechaNacimiento" type="date" />
+                        </div>
+
+                        <button id="btnGuardarPerfil" type="button" class="btn-ingresar">GUARDAR CAMBIOS DEL PERFIL</button>
+                        <div id="mensajePerfil" class="mensaje-estado"></div>
+                    </div>
+                </div>
+
+                <!-- 2. FORMACIÓN ACADÉMICA -->
+                <div class="subseccion-portal" data-seccion="academica" style="display: none;">
+                    <div class="tarjeta-panel">
+                        <div class="resumen-promedio">
+                            <span><strong>Promedio General Calculado:</strong></span>
+                            <span id="promedioGeneral" style="font-size: 20px; font-weight: bold; color: #528c19;">9.43</span>
+                        </div>
+
+                        <h3>Registrar Materia / Calificación</h3>
+                        <form id="formMateria">
+                            <div class="campo-grupo">
+                                <label for="materiaNombre">Nombre de la Asignatura</label>
+                                <input id="materiaNombre" type="text" placeholder="Ej. Aplicaciones Web Orientadas a Servicios" required />
+                            </div>
+                            <div class="fila-campos">
+                                <div class="campo-grupo">
+                                    <label for="materiaCuatri">Cuatrimestre</label>
+                                    <input id="materiaCuatri" type="text" value="4° Cuatrimestre" />
+                                </div>
+                                <div class="campo-grupo">
+                                    <label for="materiaCalif">Calificación (0 - 10)</label>
+                                    <input id="materiaCalif" type="number" step="0.1" min="0" max="10" placeholder="9.5" required />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-secundario">+ Agregar Materia</button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-panel">
+                        <h3>Historial Académico</h3>
+                        <div id="listaMaterias"></div>
+                    </div>
+                </div>
+
+                <!-- 3. ACTIVIDADES EXTRACURRICULARES -->
+                <div class="subseccion-portal" data-seccion="extra" style="display: none;">
+                    <div class="tarjeta-panel">
+                        <h3>Registrar Actividad Extracurricular</h3>
+                        <form id="formActividad">
+                            <div class="campo-grupo">
+                                <label for="actTitulo">Nombre del Evento, Taller o Deporte</label>
+                                <input id="actTitulo" type="text" placeholder="Ej. Congreso Estatal de Software" required />
+                            </div>
+                            <div class="fila-campos">
+                                <div class="campo-grupo">
+                                    <label for="actTipo">Categoría</label>
+                                    <select id="actTipo">
+                                        <option value="Académico / Tecnología">Académico / Tecnología</option>
+                                        <option value="Deportivo">Deportivo</option>
+                                        <option value="Cultural / Artístico">Cultural / Artístico</option>
+                                        <option value="Servicio Social">Servicio Social</option>
+                                    </select>
+                                </div>
+                                <div class="campo-grupo">
+                                    <label for="actHoras">Horas Acreditadas</label>
+                                    <input id="actHoras" type="number" min="1" max="200" placeholder="10" required />
+                                </div>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="actFecha">Fecha de Realización</label>
+                                <input id="actFecha" type="date" />
+                            </div>
+                            <button type="submit" class="btn-secundario">+ Sumar Horas Extra</button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-panel">
+                        <h3>Actividades Acreditadas</h3>
+                        <div id="listaActividades"></div>
+                    </div>
+                </div>
+
+                <!-- 4. PROYECTOS -->
+                <div class="subseccion-portal" data-seccion="proyectos" style="display: none;">
+                    <div class="tarjeta-panel">
+                        <h3>Registrar Nuevo Proyecto</h3>
+                        <form id="formProyecto">
+                            <div class="campo-grupo">
+                                <label for="proyTitulo">Título del Proyecto</label>
+                                <input id="proyTitulo" type="text" placeholder="Ej. App Móvil de Control Escolar" required />
+                            </div>
+                            <div class="fila-campos">
+                                <div class="campo-grupo">
+                                    <label for="proyTech">Tecnologías Utilizadas</label>
+                                    <input id="proyTech" type="text" placeholder="Ej. C#, .NET, SQL Server" />
+                                </div>
+                                <div class="campo-grupo">
+                                    <label for="proyEstado">Estado Actual</label>
+                                    <select id="proyEstado">
+                                        <option value="En curso">En curso</option>
+                                        <option value="Completado">Completado</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="campo-grupo">
+                                <label for="proyDesc">Descripción Breve</label>
+                                <textarea id="proyDesc" rows="2" placeholder="Objetivo y alcance del proyecto..."></textarea>
+                            </div>
+                            <button type="submit" class="btn-secundario">+ Guardar Proyecto</button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-panel">
+                        <h3>Portafolio de Proyectos</h3>
+                        <div id="listaProyectos"></div>
+                    </div>
+                </div>
+
+                <!-- 5. EVIDENCIAS -->
+                <div class="subseccion-portal" data-seccion="evidencias" style="display: none;">
+                    <div class="tarjeta-panel">
+                        <h3>Subir Nueva Evidencia</h3>
+                        <form id="formEvidencia">
+                            <div class="campo-grupo">
+                                <label for="evTitulo">Título de la Evidencia</label>
+                                <input id="evTitulo" type="text" placeholder="Ej. Constancia de Taller React" required />
+                            </div>
+                            <div class="fila-campos">
+                                <div class="campo-grupo">
+                                    <label for="evCategoria">Módulo Vinculado</label>
+                                    <select id="evCategoria">
+                                        <option value="Formación Académica">Formación Académica</option>
+                                        <option value="Extracurricular">Extracurricular</option>
+                                        <option value="Proyecto Integrador">Proyecto Integrador</option>
+                                    </select>
+                                </div>
+                                <div class="campo-grupo">
+                                    <label for="evArchivo">Archivo Digital (PDF/Imagen/Word)</label>
+                                    <input id="evArchivo" type="file" />
+                                </div>
+                            </div>
+                            <button type="submit" class="btn-secundario">+ Registrar Evidencia</button>
+                        </form>
+                    </div>
+
+                    <div class="tarjeta-panel">
+                        <h3>Repositorio de Evidencias</h3>
+                        <div id="listaEvidencias"></div>
+                    </div>
+                </div>
+            </main>
+
+            <nav class="barra-inferior no-imprimir">
+                <button type="button" class="nav-item activo" data-seccion="perfil" data-titulo="Perfil del Alumno">
+                    <span>👤</span>
+                    <span>Perfil</span>
+                </button>
+                <button type="button" class="nav-item" data-seccion="academica" data-titulo="Formación Académica">
+                    <span>🎓</span>
+                    <span>Académ.</span>
+                </button>
+                <button type="button" class="nav-item" data-seccion="extra" data-titulo="Actividades Extra">
+                    <span>🏅</span>
+                    <span>Extra</span>
+                </button>
+                <button type="button" class="nav-item" data-seccion="proyectos" data-titulo="Proyectos">
+                    <span>💻</span>
+                    <span>Proyec.</span>
+                </button>
+                <button type="button" class="nav-item" data-seccion="evidencias" data-titulo="Evidencias">
+                    <span>📁</span>
+                    <span>Eviden.</span>
+                </button>
+            </nav>
+        </div>
+    </section>
+
+    <!-- MODAL DE RESUMEN EJECUTIVO -->
+    <div id="modalResumen" class="modal-fondo">
+        <div class="modal-caja">
+            <h3 style="margin-bottom: 12px; color: #528c19;">Resumen Integral del Expediente</h3>
+            <div id="contenidoResumen" style="font-size: 14px; line-height: 1.6;"></div>
+            <div style="display: flex; gap: 10px; margin-top: 18px;" class="no-imprimir">
+                <button id="btnImprimirResumen" type="button" class="btn-ingresar">🖨️ Imprimir / Guardar PDF</button>
+                <button id="btnCerrarResumen" type="button" class="btn-secundario" style="background-color: #4b5563;">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="~/js/site.js"></script>
+</body>
+</html>
